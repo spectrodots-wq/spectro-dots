@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Spectro Dots — Advanced Immersive Glasses</title>
+<meta name="description" content="Spectro Dots builds advanced immersive smart glasses for relaxation, learning, gaming and real-world problem solving." />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070c17; --bg-2:#0d1526; --text:#eaf2ff; --muted:#9fb0cc;
+    --brand-a:#00f2fe; --brand-b:#4facfe; --accent:#8a2be2; --ok:#24d27b; --warn:#ffb020;
+    --card:rgba(255,255,255,.06); --border:rgba(255,255,255,.12); --radius:18px;
+    --shadow:0 14px 40px rgba(0,0,0,.45);
+    /* ⇣ drop your edited background here */
+    --hero-bg:url('https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?q=80&w=2400&auto=format&fit=crop');
+  }
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  a{color:inherit}
+  /* NAV */
+  header{position:sticky;top:0;z-index:1000;background:rgba(6,10,20,.7);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+  .logo{font-weight:800;letter-spacing:.5px}
+  .logo span{background:linear-gradient(90deg,var(--brand-a),var(--brand-b));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .menu{display:flex;gap:14px;flex-wrap:wrap}
+  .menu a{padding:8px 10px;border-radius:999px;color:var(--muted);text-decoration:none;font-weight:600}
+  .menu a:hover{background:linear-gradient(90deg,transparent,rgba(255,255,255,.06))}
+  /* LAYOUT */
+  section{padding:92px 20px}
+  .container{max-width:1200px;margin:auto}
+  h1{font-size:clamp(28px,4vw,44px);margin:0 0 10px}
+  h2{font-size:clamp(22px,3vw,32px);margin:6px 0 6px;color:var(--brand-b)}
+  p.lead{color:#cfe2ff;max-width:840px}
+  /* HERO */
+  .hero{padding:0}
+  .hero-wrap{min-height:82vh;display:grid;place-items:center;text-align:center;background:
+      linear-gradient(180deg,rgba(7,12,23,.4),rgba(7,12,23,.8)),
+      var(--hero-bg);
+      background-size:cover;background-position:center}
+  .hero .cta{margin-top:18px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:800;letter-spacing:.2px;text-decoration:none;color:#001}
+  .btn-primary{background:linear-gradient(90deg,var(--brand-a),var(--brand-b))}
+  .btn-ghost{color:var(--text);background:rgba(255,255,255,.08);border:1px solid var(--border)}
+  /* CARDS & GRID */
+  .grid{display:grid;gap:20px}
+  @media(min-width:720px){.grid-3{grid-template-columns:repeat(3,1fr)} .grid-2{grid-template-columns:repeat(2,1fr)}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+  .card:hover{transform:translateY(-4px);transition:.25s ease}
+  /* PRODUCTS */
+  .product-title{font-weight:700}
+  .price{font-size:20px;color:#d7e7ff;margin-top:6px}
+  /* TABLE */
+  table{width:100%;border-collapse:collapse;margin-top:10px}
+  th,td{border-bottom:1px solid var(--border);padding:12px 10px}
+  th{text-align:left;color:#b7c9e8}
+  /* TEAM */
+  .role{color:var(--muted);font-size:.95rem}
+  /* BLOG */
+  .date{color:var(--muted);font-size:.85rem}
+  /* FAQ */
+  details{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px}
+  details+details{margin-top:12px}
+  summary{cursor:pointer;font-weight:700}
+  /* CONTACT */
+  form{display:grid;gap:12px}
+  input,textarea{background:#0e1730;border:1px solid var(--border);color:var(--text);padding:12px;border-radius:12px;font:inherit}
+  textarea{min-height:120px;resize:vertical}
+  .notice{font-size:.9rem;color:var(--muted)}
+  /* FOOTER */
+  footer{background:#0a0f1d;border-top:1px solid var(--border);padding:28px 20px;color:var(--muted)}
+  .footer-grid{display:grid;gap:16px}
+  @media(min-width:720px){.footer-grid{grid-template-columns:2fr 1fr 1fr}}
+  /* ANIMATIONS */
+  .reveal{opacity:0;transform:translateY(16px)}
+  .reveal.show{opacity:1;transform:none;transition:all .6s cubic-bezier(.2,.6,.2,1)}
+  .pulse{box-shadow:0 0 0 0 rgba(79,172,254,.6);animation:pulse 2.4s infinite}
+  @keyframes pulse{to{box-shadow:0 0 0 30px rgba(79,172,254,0)}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo">Spectro <span>Dots</span></div>
+    <div class="menu">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#impact">Impact</a>
+      <a href="#technology">Technology</a><a href="#products">Products</a><a href="#pricing">Pricing</a>
+      <a href="#shop">Shop</a><a href="#team">Team</a><a href="#blog">Blog</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-wrap">
+    <div class="container reveal">
+      <h1>Real-Life Immersion. Zero Distraction.</h1>
+      <p class="lead">Spectro Dots smart glasses blend cinema-grade visuals, spatial audio and haptic feedback so you can <b>relax, explore and learn</b> — as a viewer or a player — at the same time.</p>
+      <div class="cta">
+        <a class="btn btn-primary pulse" href="#pricing">Pre-Order Now</a>
+        <a class="btn btn-ghost" href="#technology">See How it Works</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <h2 class="reveal">About Spectro Dots</h2>
+    <p class="lead reveal">We build human-centric immersive glasses that help people unwind, focus and experience knowledge in a way books and screens can’t. Spectro Dots is for students, creators, gamers, hospitals and enterprises solving real problems.</p>
+    <div class="grid grid-3">
+      <div class="card reveal"><h3>Human-Realistic</h3><p>Natural colors, comfy fit, and motion that feels like real sight.</p></div>
+      <div class="card reveal"><h3>Privacy First</h3><p>On-device AI, zero-knowledge cloud and locked developer APIs.</p></div>
+      <div class="card reveal"><h3>Open Ecosystem</h3><p>SDK for education, therapy, design and games with revenue share.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="container">
+    <h2 class="reveal">Solving World Problems</h2>
+    <div class="grid grid-3">
+      <div class="card reveal"><h3>Mental Wellness</h3><p>Guided calm spaces reduce stress and improve sleep for users and patients.</p></div>
+      <div class="card reveal"><h3>Education</h3><p>History, biology and space become explorable — increasing retention dramatically.</p></div>
+      <div class="card reveal"><h3>Empathy & Training</h3><p>Walk in someone else’s shoes; practice high-stakes tasks safely and cheaply.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section id="technology">
+  <div class="container">
+    <h2 class="reveal">The Technology</h2>
+    <div class="grid grid-2">
+      <div class="card reveal">
+        <h3>Optics & Sensors</h3>
+        <p>Micro-OLED + waveguides, 6DoF tracking, eye/hand tracking and depth maps fuse into life-like scenes.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Neuro-Adaptive Engine</h3>
+        <p>Adaptive brightness, color and audio respond to your mood and context to keep your mind relaxed and focused.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="container">
+    <h2 class="reveal">Products</h2>
+    <div class="grid grid-4">
+      <div class="card reveal">
+        <div class="product-title">Spectro Dots Headset</div>
+        <div class="price">₹41,999</div>
+        <p>Ultra-light, cinema-grade visuals and spatial audio.</p>
+      </div>
+      <div class="card reveal">
+        <div class="product-title">Immersive Controllers</div>
+        <div class="price">₹12,499</div>
+        <p>Adaptive triggers with precision haptics.</p>
+      </div>
+      <div class="card reveal">
+        <div class="product-title">Haptic Gloves</div>
+        <div class="price">₹24,999</div>
+        <p>Feel textures and interactions with fingertip fidelity.</p>
+      </div>
+      <div class="card reveal">
+        <div class="product-title">Charging Dock</div>
+        <div class="price">₹7,999</div>
+        <p>Magnetic, fast, and desk-friendly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <h2 class="reveal">Pre-Order Packages</h2>
+    <div class="grid grid-3">
+      <div class="card reveal">
+        <h3>Basic</h3>
+        <ul>
+          <li>Headset + Controllers</li>
+          <li>Starter content pack</li>
+          <li>1-year warranty</li>
+        </ul>
+        <p class="price">₹49,999</p>
+        <a href="#shop" class="btn btn-primary">Reserve</a>
+      </div>
+      <div class="card reveal">
+        <h3>Pro</h3>
+        <ul>
+          <li>Headset + Controllers + Dock</li>
+          <li>Pro learning bundle</li>
+          <li>Priority support</li>
+        </ul>
+        <p class="price">₹79,999</p>
+        <a href="#shop" class="btn btn-primary">Reserve</a>
+      </div>
+      <div class="card reveal">
+        <h3>Ultimate</h3>
+        <ul>
+          <li>Full kit + Haptic Gloves</li>
+          <li>Lifetime premium content</li>
+          <li>Extended warranty</li>
+        </ul>
+        <p class="price">₹1,19,999</p>
+        <a href="#shop" class="btn btn-primary">Reserve</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop">
+  <div class="container">
+    <h2 class="reveal">Shop</h2>
+    <div class="grid grid-4">
+      <div class="card reveal"><h3>Headset</h3><p class="price">₹41,999</p><button class="btn btn-primary" onclick="addToCart('Headset',41999)">Add to Cart</button></div>
+      <div class="card reveal"><h3>Controllers</h3><p class="price">₹12,499</p><button class="btn btn-primary" onclick="addToCart('Controllers',12499)">Add to Cart</button></div>
+      <div class="card reveal"><h3>Haptic Gloves</h3><p class="price">₹24,999</p><button class="btn btn-primary" onclick="addToCart('Haptic Gloves',24999)">Add to Cart</button></div>
+      <div class="card reveal"><h3>Charging Dock</h3><p class="price">₹7,999</p><button class="btn btn-primary" onclick="addToCart('Charging Dock',7999)">Add to Cart</button></div>
+    </div>
+
+    <div class="card reveal" style="margin-top:20px">
+      <h3>Your Cart</h3>
+      <table id="cartTable">
+        <thead><tr><th>Product</th><th>Price (₹)</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <h3 id="total" style="margin-top:8px">Total: ₹0</h3>
+      <button class="btn btn-ghost" onclick="checkout()">Checkout</button>
+      <p class="notice">Demo checkout for preview; connect to a payment gateway later.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <h2 class="reveal">Our Team</h2>
+    <div class="grid grid-3">
+      <div class="card reveal"><h3>Aarush Kumar Gupta</h3><p class="role">Business & Strategy the cfo-cheif financial offer </p></div>
+      <div class="card reveal"><h3>Rayaansh Manaktala</h3><p class="role">chief naming officer cno</p></div>
+      <div class="card reveal"><h3>Riyansh Rathore</h3><p class="role"> User Experience and tech coo,cto-cheif opreating officer cheif technology officer</p></div>
+      <div class="card reveal"><h3>Yashvardhan Agarwal</h3><p class="role"></p>founder and vision lead ceo-cheif executive ofiicer</div>
+      <div class="card reveal"><h3>Yug Bhuwania</h3><p class="role">Research & Innovation and Design cmo,cro-cheif marketing officer,cheif research officer</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="container">
+    <h2 class="reveal">Blog & Updates</h2>
+    <div class="grid grid-3">
+      <div class="card reveal"><div class="date">Mar 2025</div><h3>Pre-Orders are Live</h3><p>Reserve your Spectro Dots system today and join the first wave.</p><a class="btn btn-ghost" href="#">Read More</a></div>
+      <div class="card reveal"><div class="date">Feb 2025</div><h3>Immersive Classrooms</h3><p>Schools pilot our learning worlds; early results show higher retention.</p><a class="btn btn-ghost" href="#">Read More</a></div>
+      <div class="card reveal"><div class="date">Jan 2025</div><h3>VR for Calm Minds</h3><p>Clinics use Spectro Dots for stress reduction and guided therapy.</p><a class="btn btn-ghost" href="#">Read More</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <h2 class="reveal">FAQ</h2>
+    <details class="reveal"><summary>How long is the battery life?</summary><p>Up to 6 hours mixed use with fast charging to 80% in 25 minutes.</p></details>
+    <details class="reveal"><summary>Is my data private?</summary><p>Yes. Sensitive processing stays on-device and cloud sync is end-to-end encrypted.</p></details>
+    <details class="reveal"><summary>Can I develop apps?</summary><p>Our SDK supports WebXR/Unity/Unreal. Apply for the developer program.</p></details>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <h2 class="reveal">Contact Us</h2>
+    <div class="grid grid-2">
+      <div class="card reveal">
+        <form onsubmit="sendMessage(event)">
+          <input id="name" placeholder="Your name" required />
+          <input id="email" type="email" placeholder="Email address" required />
+          <textarea id="message" placeholder="How can we help?" required></textarea>
+          <button class="btn btn-primary" type="submit">Send Message</button>
+          <p class="notice">We aim to respond within 24–48 hours.</p>
+        </form>
+      </div>
+      <div class="card reveal">
+        <h3>Business</h3>
+        <p>📍 Ajmer, India</p>
+        <p>📧 spectrodots@gmail.com</p>
+        <p>📞 +91 987654321</p>
+        <h3 style="margin-top:10px">Follow</h3>
+        <p><a href="#">Twitter</a> • <a href="#">Instagram</a> • <a href="#">YouTube</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-grid">
+    <div><b>Spectro Dots</b><br><span class="notice">© 2025. Immersive glasses for everyone.</span></div>
+    <div><b>Company</b><br><a href="#about">About</a> • <a href="#team">Team</a> • <a href="#blog">Blog</a></div>
+    <div><b>Support</b><br><a href="#faq">FAQ</a> • <a href="#contact">Contact</a> • <a href="#pricing">Pre-Order</a></div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls=[...document.querySelectorAll('.reveal')];
+  const io=new IntersectionObserver((entries)=>entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}
+  }),{threshold:.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // Simple cart
+  let cart=[];
+  function addToCart(name,price){
+    cart.push({name,price}); renderCart();
+  }
+  function removeItem(i){ cart.splice(i,1); renderCart(); }
+  function renderCart(){
+    const tbody=document.querySelector('#cartTable tbody');
+    if(!tbody) return;
+    tbody.innerHTML=''; let total=0;
+    cart.forEach((it,i)=>{
+      total+=it.price;
+      const tr=document.createElement('tr');
+      tr.innerHTML=`<td>${it.name}</td><td>${it.price.toLocaleString('en-IN')}</td>
+        <td><button class="btn btn-ghost" onclick="removeItem(${i})">Remove</button></td>`;
+      tbody.appendChild(tr);
+    });
+    const totalEl=document.getElementById('total');
+    totalEl.textContent='Total: ₹'+ total.toLocaleString('en-IN');
+  }
+  function checkout(){
+    if(!cart.length){alert('Your cart is empty.');return;}
+    alert('Checkout demo complete! Thank you for choosing Spectro Dots.');
+    cart=[]; renderCart();
+  }
+
+  // Contact form
+  function sendMessage(e){
+    e.preventDefault();
+    const name=document.getElementById('name').value.trim();
+    const email=document.getElementById('email').value.trim();
+    const msg=document.getElementById('message').value.trim();
+    if(!name||!email||!msg){alert('Please fill all fields.');return;}
+    alert(`Thanks, ${name}! We received your message.`);
+    e.target.reset();
+  }
+</script>
+</body>
+</html>
